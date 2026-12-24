@@ -1,324 +1,710 @@
 <!DOCTYPE html>
-  <html lang="en">
-  <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Programmer Tier List</title>
-      <style>
-          * {
-              margin: 0;
-              padding: 0;
-              box-sizing: border-box;
-          }
-  
-          body {
-              font-family: 'Courier New', monospace;
-              background: #0d1117;
-              color: #c9d1d9;
-              min-height: 100vh;
-              padding: 40px 20px;
-          }
-  
-          .container {
-              max-width: 1200px;
-              margin: 0 auto;
-          }
-  
-          .header {
-              text-align: center;
-              margin-bottom: 50px;
-              position: relative;
-          }
-  
-          .header::before {
-              content: '{ }';
-              font-size: 60px;
-              color: #58a6ff;
-              opacity: 0.2;
-              position: absolute;
-              left: 50%;
-              transform: translateX(-50%);
-              top: -20px;
-          }
-  
-          h1 {
-              font-size: 3em;
-              background: linear-gradient(135deg, #58a6ff, #bc8cff);
-              -webkit-background-clip: text;
-              -webkit-text-fill-color: transparent;
-              background-clip: text;
-              margin-bottom: 10px;
-              text-transform: uppercase;
-              letter-spacing: 3px;
-          }
-  
-          .subtitle {
-              color: #8b949e;
-              font-size: 1.1em;
-              letter-spacing: 2px;
-          }
-  
-          .tier-list {
-              background: #161b22;
-              border-radius: 12px;
-              padding: 30px;
-              box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-              border: 1px solid #30363d;
-          }
-  
-          .tier-row {
-              display: flex;
-              margin-bottom: 15px;
-              min-height: 80px;
-              border: 2px solid #30363d;
-              border-radius: 8px;
-              overflow: visible;
-              background: #0d1117;
-              transition: all 0.3s;
-          }
-  
-          .tier-row:hover {
-              border-color: #58a6ff;
-              box-shadow: 0 0 20px rgba(88, 166, 255, 0.2);
-          }
-  
-          .tier-label {
-              width: 100px;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 2.5em;
-              font-weight: bold;
-              text-transform: uppercase;
-              position: relative;
-              overflow: hidden;
-          }
-  
-          .tier-label::before {
-              content: '';
-              position: absolute;
-              width: 100%;
-              height: 100%;
-              opacity: 0.1;
-              background: repeating-linear-gradient(
-                  45deg,
-                  transparent,
-                  transparent 10px,
-                  rgba(255,255,255,0.1) 10px,
-                  rgba(255,255,255,0.1) 20px
-              );
-          }
-  
-          .tier-S { background: linear-gradient(135deg, #ff0844, #ff6b6b); color: white; }
-          .tier-A { background: linear-gradient(135deg, #ff6b35, #ff8c42); color: white; }
-          .tier-B { background: linear-gradient(135deg, #f7b731, #ffd93d); color: #2d3436; }
-          .tier-C { background: linear-gradient(135deg, #6dd5ed, #2193b0); color: white; }
-          .tier-D { background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; }
-          .tier-E { background: linear-gradient(135deg, #a29bfe, #6c5ce7); color: white; }
-          .tier-F { background: linear-gradient(135deg, #636e72, #2d3436); color: white; }
-  
-          .tier-content {
-              flex: 1;
-              display: flex;
-              flex-wrap: wrap;
-              gap: 10px;
-              padding: 15px;
-              align-items: center;
-              position: relative;
-              overflow: visible;
-          }
-  
-          .programmer-tag {
-              background: #21262d;
-              padding: 12px 20px;
-              border-radius: 6px;
-              font-size: 0.95em;
-              font-weight: 600;
-              border: 1px solid #30363d;
-              transition: all 0.3s;
-              cursor: default;
-              position: relative;
-              overflow: visible;
-          }
-  
-          .programmer-tag::before {
-              content: '//';
-              position: absolute;
-              left: 5px;
-              opacity: 0.3;
-              font-size: 0.8em;
-          }
-  
-          .programmer-tag:hover {
-              background: #30363d;
-              border-color: #58a6ff;
-              transform: translateY(-2px);
-              box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
-          }
-  
-          .tooltip {
-              position: absolute;
-              bottom: 100%;
-              left: 50%;
-              transform: translateX(-50%) translateY(-8px);
-              background: #1c2128;
-              color: #58a6ff;
-              padding: 8px 12px;
-              border-radius: 6px;
-              font-size: 0.85em;
-              white-space: nowrap;
-              opacity: 0;
-              pointer-events: none;
-              transition: opacity 0.3s, transform 0.3s;
-              border: 1px solid #30363d;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-              z-index: 10;
-          }
-  
-          .tooltip::before {
-              content: '';
-              position: absolute;
-              top: 100%;
-              left: 50%;
-              transform: translateX(-50%);
-              border: 6px solid transparent;
-              border-top-color: #30363d;
-          }
-  
-          .programmer-tag:hover .tooltip {
-              opacity: 1;
-              transform: translateX(-50%) translateY(-12px);
-          }
-  
-          .tier-S + .tier-content .programmer-tag:hover { border-color: #ff0844; box-shadow: 0 4px 12px rgba(255, 8, 68, 0.3); }
-          .tier-A + .tier-content .programmer-tag:hover { border-color: #ff6b35; box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3); }
-          .tier-B + .tier-content .programmer-tag:hover { border-color: #f7b731; box-shadow: 0 4px 12px rgba(247, 183, 49, 0.3); }
-          .tier-C + .tier-content .programmer-tag:hover { border-color: #6dd5ed; box-shadow: 0 4px 12px rgba(109, 213, 237, 0.3); }
-          .tier-D + .tier-content .programmer-tag:hover { border-color: #4facfe; box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3); }
-          .tier-E + .tier-content .programmer-tag:hover { border-color: #a29bfe; box-shadow: 0 4px 12px rgba(162, 155, 254, 0.3); }
-          .tier-F + .tier-content .programmer-tag:hover { border-color: #636e72; box-shadow: 0 4px 12px rgba(99, 110, 114, 0.3); }
-  
-          .empty-tier {
-              color: #484f58;
-              font-style: italic;
-              padding: 15px;
-          }
-  
-          .footer {
-              text-align: center;
-              margin-top: 40px;
-              color: #484f58;
-              font-size: 0.9em;
-          }
-  
-          .code-decoration {
-              color: #58a6ff;
-              opacity: 0.3;
-          }
-  
-          @media (max-width: 768px) {
-              .tier-row {
-                  flex-direction: column;
-              }
-  
-              .tier-label {
-                  width: 100%;
-                  height: 60px;
-                  font-size: 2em;
-              }
-  
-              h1 {
-                  font-size: 2em;
-              }
-  
-              .header::before {
-                  font-size: 40px;
-              }
-          }
-      </style>
-  </head>
-  <body>
-      <div class="container">
-          <div class="header">
-              <h1>Programmer Tier List</h1>
-              <div class="subtitle"><span class="code-decoration">// </span>Last updated: 2026-12-23<span class="code-decoration"> //</span></div>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jackson Case — Robotics Programmer</title>
+  <meta name="description" content="Jackson Case is a robotics programmer and Programming Lead for FRC Team 3824 in Knoxville, TN. Explore FRC robot code, computer vision, Rust tools, Kotlin apps, and open-source hardware.">
+  <meta name="author" content="Jackson Case">
+  <meta name="theme-color" content="#090b11">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jackson Case — Robotics Programmer">
+  <meta property="og:description" content="I build robots that think. FRC robot code, computer vision, developer tools, and hardware projects.">
+  <meta property="og:url" content="https://no-skcaj.github.io/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Jackson Case — back to top">
+        <span class="brand-mark" aria-hidden="true">JC</span>
+        <span class="brand-name">Jackson Case</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#work" data-nav="work">Work</a>
+        <a class="nav-link" href="#skills" data-nav="skills">Toolkit</a>
+        <a class="nav-link" href="#about" data-nav="about">About</a>
+        <a class="nav-link" href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <a class="header-github" href="https://github.com/NO-skcaj" target="_blank" rel="noopener noreferrer" aria-label="Jackson Case on GitHub">
+        <span class="header-github-text">GitHub</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Robotics programmer · Knoxville, TN</p>
+          <h1 class="hero-title" id="heroTitle" aria-label="I build robots that think.">
+            <span class="title-line"><span>I build</span></span>
+            <span class="title-line"><span><span class="grad-text">robots</span> that</span></span>
+            <span class="title-line"><span>think<span class="title-dot">.</span></span></span>
+          </h1>
+          <p class="hero-lead">I'm Jackson Case, a programmer and the programming lead for FRC Team 3824. I write code for robots, vision systems, and the tools that make them work.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">Explore my work <span class="btn-arrow" aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="https://github.com/NO-skcaj" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           </div>
-  
-          <div class="tier-list" id="tierList"></div>
-  
-          <div class="footer">
-              <span class="code-decoration">console.log(</span>"Auto-updated via GitHub Actions"<span class="code-decoration">);</span>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-inner">
+            <div class="radar-sweep"></div>
+            <div class="hero-gridlines"></div>
+            <svg class="arm-svg" viewBox="0 0 560 560" focusable="false">
+              <defs>
+                <linearGradient id="arm-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#8bd5ca"/>
+                  <stop offset="1" stop-color="#8aadf4"/>
+                </linearGradient>
+                <linearGradient id="arm-grad-2" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8aadf4"/>
+                  <stop offset="1" stop-color="#f5bde6"/>
+                </linearGradient>
+                <radialGradient id="arm-glow" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#8bd5ca" stop-opacity=".28"/>
+                  <stop offset="1" stop-color="#8bd5ca" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="280" cy="280" r="238" fill="url(#arm-glow)"/>
+              <g class="arm-rings">
+                <circle cx="280" cy="280" r="224" class="arm-ring"/>
+                <circle cx="280" cy="280" r="166" class="arm-ring arm-ring--dash"/>
+                <circle cx="280" cy="280" r="112" class="arm-ring"/>
+                <path d="M280 34V526M34 280H526" class="arm-axis"/>
+              </g>
+              <g class="arm-ticks">
+                <path d="M280 52v10M280 498v10M52 280h10M498 280h10"/>
+                <circle cx="108" cy="152" r="3"/><circle cx="458" cy="396" r="3"/><circle cx="118" cy="410" r="3"/><circle cx="442" cy="142" r="3"/>
+              </g>
+              <path d="M392 118 A212 212 0 0 1 468 226" class="arm-arc"/>
+              <path d="M90 342 A212 212 0 0 1 120 432" class="arm-arc arm-arc--pink"/>
+              <g class="arm-target">
+                <circle cx="392" cy="148" r="46" class="target-ring"/>
+                <g class="target-corners">
+                  <path d="M352 134v-16h16M416 118h16v16M432 162v16h16M368 178h-16v-16"/>
+                </g>
+                <rect x="372" y="128" width="40" height="40" rx="5" fill="#0a0d14" stroke="#eef2ff" stroke-width="2"/>
+                <rect x="378" y="134" width="28" height="28" rx="2" fill="#eef2ff"/>
+                <g fill="#0a0d14">
+                  <rect x="378" y="134" width="8" height="8"/>
+                  <rect x="398" y="134" width="8" height="8"/>
+                  <rect x="378" y="154" width="8" height="8"/>
+                  <rect x="389" y="145" width="6" height="6"/>
+                  <rect x="398" y="150" width="8" height="8"/>
+                  <rect x="392" y="154" width="8" height="8"/>
+                </g>
+                <circle cx="392" cy="148" r="3.5" class="target-spark"/>
+                <text x="392" y="200" text-anchor="middle" class="arm-label">TARGET / APRILTAG</text>
+              </g>
+              <g class="arm-base">
+                <ellipse cx="280" cy="484" rx="98" ry="18" fill="rgba(0,0,0,.55)"/>
+                <path d="M244 440h72l16 34H228z" fill="#131926" stroke="rgba(202,211,245,.18)" stroke-width="1.5"/>
+                <rect x="220" y="432" width="120" height="40" rx="14" fill="#1a2132" stroke="rgba(139,213,202,.45)" stroke-width="1.5"/>
+                <rect x="234" y="446" width="44" height="12" rx="6" fill="#0d111b" stroke="rgba(202,211,245,.15)"/>
+                <circle cx="316" cy="452" r="5" class="arm-led"/>
+              </g>
+              <g class="arm">
+                <g class="joint joint-shoulder">
+                  <line x1="280" y1="400" x2="186" y2="322" class="arm-shadow"/>
+                  <line x1="280" y1="400" x2="186" y2="322" class="arm-bone"/>
+                  <line x1="280" y1="400" x2="186" y2="322" class="arm-shine"/>
+                  <circle cx="280" cy="400" r="27" class="joint-outer"/>
+                  <circle cx="280" cy="400" r="18" class="joint-mid"/>
+                  <circle cx="280" cy="400" r="7" class="joint-inner"/>
+                  <g class="joint joint-elbow">
+                    <line x1="186" y1="322" x2="258" y2="238" class="arm-shadow"/>
+                    <line x1="186" y1="322" x2="258" y2="238" class="arm-bone arm-bone--alt"/>
+                    <line x1="186" y1="322" x2="258" y2="238" class="arm-shine"/>
+                    <circle cx="186" cy="322" r="23" class="joint-outer"/>
+                    <circle cx="186" cy="322" r="15" class="joint-mid"/>
+                    <circle cx="186" cy="322" r="6" class="joint-inner"/>
+                    <g class="joint joint-wrist">
+                      <line x1="258" y1="238" x2="326" y2="202" class="arm-shadow"/>
+                      <line x1="258" y1="238" x2="326" y2="202" class="arm-bone"/>
+                      <line x1="258" y1="238" x2="326" y2="202" class="arm-shine"/>
+                      <circle cx="258" cy="238" r="18" class="joint-outer"/>
+                      <circle cx="258" cy="238" r="11" class="joint-mid"/>
+                      <circle cx="258" cy="238" r="5" class="joint-inner"/>
+                      <g class="arm-gripper" transform="translate(326 202) rotate(-30)">
+                        <rect x="-6" y="-13" width="16" height="26" rx="7" fill="#1a2132" stroke="rgba(139,213,202,.55)" stroke-width="1.5"/>
+                        <path d="M8 -10 L30 -15 L48 -8" class="gripper-finger"/>
+                        <path d="M8 10 L30 15 L48 8" class="gripper-finger"/>
+                        <circle cx="48" cy="-8" r="3" class="gripper-tip"/>
+                        <circle cx="48" cy="8" r="3" class="gripper-tip"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <div class="hero-chip hero-chip--a"><span>VISION</span><b>AprilTag lock</b></div>
+            <div class="hero-chip hero-chip--b"><span>CONTROL</span><b>Closed loop</b></div>
+            <div class="hero-chip hero-chip--c"><span>TOOLS</span><b>AI + SSH</b></div>
+            <span class="hero-fig">FIG. 01 — ROBOT ARM / REACH</span>
           </div>
+        </div>
       </div>
-  
-      <script>
-          const rankings = {
-        "S": [
-                "JohnWYoung",
-                "skybl0cker"
-        ],
-        "A": [
-                "NO-skcaj"
-        ],
-        "B": [],
-        "C": [],
-        "D": [
-                "NKITANAS",
-                "Anorak803"
-        ],
-        "E": [
-                "RiseOfGlitch",
-                "manasminiskar",
-                "MirroredIllusion"
-        ],
-        "F": [
-                "vreykin",
-                "rohawkticsprogramming"
-        ]
-};
-          const commitCounts = {
-        "JohnWYoung": 308,
-        "RiseOfGlitch": 1,
-        "NKITANAS": 8,
-        "vreykin": 0,
-        "Anorak803": 9,
-        "NO-skcaj": 125,
-        "skybl0cker": 216,
-        "manasminiskar": 1,
-        "MirroredIllusion": 1,
-        "rohawkticsprogramming": 0
-};
-  
-          function renderTierList() {
-              const container = document.getElementById('tierList');
-              const tiers = ['S', 'A', 'B', 'C', 'D', 'E', 'F'];
-              
-              container.innerHTML = tiers.map(tier => {
-                  const programmers = rankings[tier] || [];
-                  
-                  return `
-                      <div class="tier-row">
-                          <div class="tier-label tier-${tier}">${tier}</div>
-                          <div class="tier-content">
-                              ${programmers.length > 0 
-                                  ? programmers.map(name => {
-                                      const commits = commitCounts[name] || 0;
-                                      return `
-                                          <div class="programmer-tag">
-                                              ${name}
-                                              <div class="tooltip">${commits.toLocaleString()} commits</div>
-                                          </div>
-                                      `;
-                                  }).join('')
-                                  : '<div class="empty-tier">// No programmers in this tier</div>'
-                              }
-                          </div>
-                      </div>
-                  `;
-              }).join('');
-          }
-  
-          renderTierList();
-      </script>
-  </body>
-  </html>
+      <div class="container hero-bottom">
+        <dl class="hero-meta">
+          <div><dt>Role</dt><dd>Programming Lead · FRC 3824</dd></div>
+          <div><dt>Focus</dt><dd>Robotics · Vision · AI tools</dd></div>
+          <div><dt>Stack</dt><dd>C++ · Java · Kotlin · Rust</dd></div>
+        </dl>
+        <a class="scroll-cue" href="#loop" aria-label="Scroll to the autonomous loop section">
+          <span class="cue-mouse" aria-hidden="true"><i></i></span>
+          <span>Scroll to run the loop</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Robotics</span><i>✦</i><span>Computer vision</span><i>✦</i><span>C++</span><i>✦</i><span>Java</span><i>✦</i><span>Kotlin</span><i>✦</i><span>Rust</span><i>✦</i><span>Python</span><i>✦</i><span>AI tooling</span><i>✦</i><span>CAD</span><i>✦</i><span>Open source</span><i>✦</i>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Robotics</span><i>✦</i><span>Computer vision</span><i>✦</i><span>C++</span><i>✦</i><span>Java</span><i>✦</i><span>Kotlin</span><i>✦</i><span>Rust</span><i>✦</i><span>Python</span><i>✦</i><span>AI tooling</span><i>✦</i><span>CAD</span><i>✦</i><span>Open source</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section loop-intro" id="loop" aria-labelledby="loopTitle">
+      <div class="container section-head">
+        <div class="section-head-main reveal">
+          <p class="kicker"><span>01</span> How I build</p>
+          <h2 id="loopTitle">Four steps.<br>One <span class="grad-text">loop.</span></h2>
+        </div>
+        <p class="section-lead reveal" style="--delay:1">A robot has to see, plan, move, and talk to its team. Scroll to step through the loop — the diagram reacts as you go.</p>
+      </div>
+    </section>
+
+    <div class="loop-track" id="loopTrack">
+      <div class="loop-stage" id="loopStage">
+        <div class="container loop-grid">
+          <div class="loop-copy" id="loopCopy">
+            <div class="loop-rail" aria-hidden="true">
+              <span class="rail-step is-active" data-rail="0"></span>
+              <span class="rail-step" data-rail="1"></span>
+              <span class="rail-step" data-rail="2"></span>
+              <span class="rail-step" data-rail="3"></span>
+            </div>
+            <div class="loop-steps">
+              <article class="loop-step is-active" data-step="0" aria-label="Step 1: Perceive">
+                <p class="step-kicker"><span class="step-index">01</span>Perceive</p>
+                <h3>Give the robot eyes.</h3>
+                <p class="step-text">Cameras turn the field into data. I work with PhotonVision, Limelight, AprilTag localization, and object detection so the robot knows where it is and what it is looking at.</p>
+                <ul class="step-tags"><li>PhotonVision</li><li>Limelight</li><li>AprilTag</li></ul>
+              </article>
+              <article class="loop-step" data-step="1" aria-label="Step 2: Plan">
+                <p class="step-kicker"><span class="step-index">02</span>Plan</p>
+                <h3>Plan the path.</h3>
+                <p class="step-text">Sensor data has to become a decision. I build control code and tooling around odometry, custom swerve math, and clean robot state logic in C++, Java, and Kotlin.</p>
+                <ul class="step-tags"><li>Odometry</li><li>Swerve math</li><li>Control flow</li></ul>
+              </article>
+              <article class="loop-step" data-step="2" aria-label="Step 3: Act">
+                <p class="step-kicker"><span class="step-index">03</span>Act</p>
+                <h3>Make it move.</h3>
+                <p class="step-text">Math only matters when the mechanism moves. I tune closed-loop control, work through CAN devices, motors, and encoders, and test code on real robots until the behavior is right.</p>
+                <ul class="step-tags"><li>PID</li><li>CAN bus</li><li>Mechanisms</li></ul>
+              </article>
+              <article class="loop-step" data-step="3" aria-label="Step 4: Share">
+                <p class="step-kicker"><span class="step-index">04</span>Share</p>
+                <h3>Bring people in.</h3>
+                <p class="step-text">Robots are a team sport. I build dashboards, scouting tools, match timers, and AI-assisted workflows that help drivers and programmers see what is happening — and I teach newer students to work in production code.</p>
+                <ul class="step-tags"><li>Dashboards</li><li>Scouting</li><li>AI tools</li></ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="loop-visual">
+            <div class="scene-shell" id="loopScene" data-phase="0">
+              <div class="scene-top">
+                <span class="scene-label"><span class="scene-fig">FIG. 02 <i>/</i> </span>AUTONOMOUS LOOP</span>
+                <span class="scene-mode"><i aria-hidden="true"></i><b id="sceneMode">PERCEIVE</b></span>
+              </div>
+              <div class="scene-canvas">
+                <svg id="loopSvg" viewBox="0 0 760 640" role="img" aria-labelledby="loopSvgTitle loopSvgDesc">
+                  <title id="loopSvgTitle">Scroll-driven robot loop diagram</title>
+                  <desc id="loopSvgDesc">A top-down robot scans the field, plans a path, drives to a target, and sends data to operator tools as you scroll.</desc>
+                  <defs>
+                    <pattern id="ls-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+                      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="rgba(202,211,245,0.055)" stroke-width="1"/>
+                    </pattern>
+                    <linearGradient id="ls-cone" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#8bd5ca" stop-opacity=".42"/>
+                      <stop offset="1" stop-color="#8bd5ca" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="ls-path" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0" stop-color="#8bd5ca"/>
+                      <stop offset=".55" stop-color="#8aadf4"/>
+                      <stop offset="1" stop-color="#f5bde6"/>
+                    </linearGradient>
+                    <radialGradient id="ls-robot-glow">
+                      <stop offset="0" stop-color="#8bd5ca" stop-opacity=".35"/>
+                      <stop offset="1" stop-color="#8bd5ca" stop-opacity="0"/>
+                    </radialGradient>
+                    <clipPath id="ls-clip"><rect x="18" y="18" width="724" height="604" rx="22"/></clipPath>
+                    <g id="ls-tag">
+                      <rect x="-20" y="-20" width="40" height="40" rx="3" fill="#0b0e16" stroke="#eef2ff" stroke-width="2"/>
+                      <rect x="-14" y="-14" width="28" height="28" fill="#eef2ff"/>
+                      <g fill="#0b0e16">
+                        <rect x="-14" y="-14" width="8" height="8"/>
+                        <rect x="6" y="-14" width="8" height="8"/>
+                        <rect x="-14" y="6" width="8" height="8"/>
+                        <rect x="-3" y="-3" width="6" height="6"/>
+                        <rect x="6" y="0" width="8" height="8"/>
+                        <rect x="-1" y="6" width="8" height="8"/>
+                      </g>
+                    </g>
+                  </defs>
+                  <g clip-path="url(#ls-clip)">
+                    <rect x="18" y="18" width="724" height="604" rx="22" fill="#0b0e16"/>
+                    <rect x="18" y="18" width="724" height="604" fill="url(#ls-grid)"/>
+                    <rect x="58" y="58" width="644" height="524" rx="14" fill="none" stroke="rgba(202,211,245,0.12)" stroke-width="1.5"/>
+                    <line x1="380" y1="58" x2="380" y2="582" stroke="rgba(202,211,245,0.08)" stroke-dasharray="5 8"/>
+                    <circle cx="380" cy="320" r="74" fill="none" stroke="rgba(202,211,245,0.08)"/>
+                    <circle cx="380" cy="320" r="5" fill="rgba(202,211,245,0.16)"/>
+                    <path d="M58 90V58H90 M670 58H702V90 M702 550V582H670 M90 582H58V550" fill="none" stroke="rgba(139,213,202,0.35)" stroke-width="2"/>
+                    <text x="74" y="566" class="svg-label">FIELD / 3824</text>
+                    <text x="686" y="566" text-anchor="end" class="svg-label">AUTO MODE</text>
+
+                    <g class="tool-links">
+                      <path d="M 258 105 C 360 105 470 130 600 197"/>
+                      <path d="M 258 153 C 370 153 480 165 600 197"/>
+                      <path d="M 258 201 C 380 201 480 200 600 197"/>
+                    </g>
+
+                    <path id="robotPath" d="M 142 488 C 228 502 252 400 328 386 S 438 432 486 336 S 548 214 606 196" fill="none" class="path-base"/>
+                    <path id="pathProgress" d="M 142 488 C 228 502 252 400 328 386 S 438 432 486 336 S 548 214 606 196" class="path-progress"/>
+                    <g id="waypoints">
+                      <g class="waypoint" data-at="0.34"><circle r="13" class="wp-ring"/><circle r="4" class="wp-core"/></g>
+                      <g class="waypoint" data-at="0.62"><circle r="13" class="wp-ring"/><circle r="4" class="wp-core"/></g>
+                      <g class="waypoint" data-at="0.86"><circle r="13" class="wp-ring"/><circle r="4" class="wp-core"/></g>
+                    </g>
+
+                    <g class="tag" data-x="305" data-y="252" transform="translate(305 252)">
+                      <use href="#ls-tag"/><circle r="27" class="tag-halo"/><text y="36" class="tag-label">TAG 01</text>
+                    </g>
+                    <g class="tag" data-x="520" data-y="322" transform="translate(520 322)">
+                      <use href="#ls-tag"/><circle r="27" class="tag-halo"/><text y="36" class="tag-label">TAG 02</text>
+                    </g>
+                    <g class="tag" id="tagTarget" data-x="634" data-y="132" transform="translate(634 132)">
+                      <use href="#ls-tag"/><circle r="27" class="tag-halo"/><text y="36" class="tag-label">TAG 03</text>
+                    </g>
+                    <g transform="translate(634 132)">
+                      <path class="target-bracket" d="M-32 -21V-32H-21M21 -32H32V-21M32 21V32H21M-21 32H-32V21"/>
+                    </g>
+
+                    <g class="tool-cards">
+                      <g transform="translate(82 86)">
+                        <g class="tool-card"><rect class="tool-bg" width="176" height="38" rx="10"/><circle class="tool-dot" cx="18" cy="19" r="4"/><text x="32" y="16" class="tool-kicker">VISION</text><text x="32" y="29" class="tool-name">Target locked</text></g>
+                      </g>
+                      <g transform="translate(82 134)">
+                        <g class="tool-card"><rect class="tool-bg" width="176" height="38" rx="10"/><circle class="tool-dot" cx="18" cy="19" r="4"/><text x="32" y="16" class="tool-kicker">PATH</text><text x="32" y="29" class="tool-name">Waypoints ready</text></g>
+                      </g>
+                      <g transform="translate(82 182)">
+                        <g class="tool-card"><rect class="tool-bg" width="176" height="38" rx="10"/><circle class="tool-dot" cx="18" cy="19" r="4"/><text x="32" y="16" class="tool-kicker">TOOLS</text><text x="32" y="29" class="tool-name">Telemetry live</text></g>
+                      </g>
+                    </g>
+
+                    <g id="loopRobot" transform="translate(142 488) rotate(9.25)">
+                      <circle r="54" fill="url(#ls-robot-glow)"/>
+                      <g id="robotScanner" transform="rotate(-75)">
+                        <path id="cameraCone" d="M 0 0 L 214 -112 A 242 242 0 0 1 214 112 Z" fill="url(#ls-cone)"/>
+                        <line x1="0" y1="0" x2="232" y2="0" class="scan-line"/>
+                        <circle cx="232" cy="0" r="3" class="scan-dot"/>
+                      </g>
+                      <ellipse cx="0" cy="4" rx="39" ry="29" fill="rgba(0,0,0,.45)"/>
+                      <rect x="-33" y="-24" width="66" height="48" rx="12" class="robot-body"/>
+                      <rect x="-21" y="-16" width="42" height="32" rx="7" class="robot-inner"/>
+                      <rect class="wheel" x="-29" y="-31" width="14" height="9" rx="4"/>
+                      <rect class="wheel" x="15" y="-31" width="14" height="9" rx="4"/>
+                      <rect class="wheel" x="-29" y="22" width="14" height="9" rx="4"/>
+                      <rect class="wheel" x="15" y="22" width="14" height="9" rx="4"/>
+                      <circle cx="20" cy="0" r="7" class="robot-camera"/>
+                      <circle cx="20" cy="0" r="2.5" fill="#0b0e16"/>
+                      <path d="M-22 0H-10M-16 -6L-10 0L-16 6" class="robot-arrow"/>
+                      <g class="robot-pulse"><circle r="42"/><circle r="54"/></g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <div class="scene-bottom" aria-hidden="true">
+                <span data-scene-label="0" class="is-active">01 Sense</span>
+                <span data-scene-label="1">02 Plan</span>
+                <span data-scene-label="2">03 Act</span>
+                <span data-scene-label="3">04 Share</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section work" id="work" aria-labelledby="workTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main reveal">
+            <p class="kicker"><span>02</span> Selected work</p>
+            <h2 id="workTitle">Built, tested,<br><span class="grad-text">shipped.</span></h2>
+          </div>
+          <div class="section-lead reveal" style="--delay:1">
+            <p>Robots, tools, and hardware pulled from my GitHub. Some are team projects, some are late-night experiments — all of them taught me something.</p>
+            <div class="filter-bar" role="group" aria-label="Filter projects">
+              <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">7</span></button>
+              <button class="filter-btn" type="button" data-filter="robotics" aria-pressed="false">Robotics <span class="filter-count">2</span></button>
+              <button class="filter-btn" type="button" data-filter="tools" aria-pressed="false">Apps &amp; tools <span class="filter-count">3</span></button>
+              <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">Hardware &amp; libraries <span class="filter-count">2</span></button>
+            </div>
+            <p class="sr-only" id="filterStatus" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card project-card--feature reveal" data-category="robotics">
+            <div class="card-visual card-visual--robot" aria-hidden="true">
+              <span class="art-badge">Flagship · Team 3824</span>
+              <svg viewBox="0 0 600 220" focusable="false">
+                <defs>
+                  <pattern id="oa-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(202,211,245,.08)" stroke-width="1"/></pattern>
+                  <linearGradient id="oa-path" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8bd5ca"/><stop offset=".6" stop-color="#8aadf4"/><stop offset="1" stop-color="#f5bde6"/></linearGradient>
+                </defs>
+                <rect width="600" height="220" fill="#0c1019"/>
+                <rect width="600" height="220" fill="url(#oa-grid)"/>
+                <path d="M40 172 C120 192 150 96 238 112 S 356 172 406 96 S 482 46 548 58" fill="none" stroke="rgba(202,211,245,.16)" stroke-width="2" stroke-dasharray="4 8"/>
+                <path class="art-path" d="M40 172 C120 192 150 96 238 112 S 356 172 406 96 S 482 46 548 58" fill="none" stroke="url(#oa-path)" stroke-width="3" stroke-linecap="round"/>
+                <g transform="translate(470 48)">
+                  <rect x="-14" y="-14" width="28" height="28" rx="3" fill="#0b0e16" stroke="#eef2ff" stroke-width="1.5"/>
+                  <rect x="-9" y="-9" width="18" height="18" fill="#eef2ff"/>
+                  <g fill="#0b0e16"><rect x="-9" y="-9" width="6" height="6"/><rect x="3" y="-9" width="6" height="6"/><rect x="-9" y="3" width="6" height="6"/><rect x="-2" y="-2" width="5" height="5"/></g>
+                </g>
+                <circle cx="548" cy="58" r="24" fill="rgba(139,213,202,.14)"/>
+                <g transform="translate(548 58)">
+                  <rect x="-15" y="-11" width="30" height="22" rx="6" fill="#1a2335" stroke="#8bd5ca" stroke-width="1.4"/>
+                  <circle cx="8" cy="0" r="3" fill="#8bd5ca"/>
+                </g>
+                <circle cx="132" cy="158" r="4" fill="#8bd5ca"/>
+                <circle cx="238" cy="112" r="4" fill="#8aadf4"/>
+                <circle cx="406" cy="96" r="4" fill="#f5bde6"/>
+                <text x="568" y="198" text-anchor="end" class="art-label">VISION → PATH → DRIVE</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>HVA-FRC-3824 / Team project</span><span>2026</span></div>
+              <h3>Offseason2026</h3>
+              <p>Summer robot code for FRC Team 3824. It brings together AprilTag localization and object-detection experiments with Limelight and PhotonVision, AdvantageScope robot models, and controller tools.</p>
+              <ul class="tag-list"><li>Java</li><li>Kotlin</li><li>Rust</li><li>Computer vision</li></ul>
+              <a class="card-link" href="https://github.com/HVA-FRC-3824/Offseason2026" target="_blank" rel="noopener noreferrer" aria-label="View Offseason2026 on GitHub">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card project-card--narrow reveal" style="--delay:1" data-category="tools">
+            <div class="card-visual card-visual--app" aria-hidden="true">
+              <span class="art-badge art-badge--pink">Android · AI harness</span>
+              <div class="mini-app">
+                <div class="mini-app-bar"><span class="mini-dots"><i></i><i></i><i></i></span><b>tailbuff</b><span class="mini-status">SSH · LIVE</span></div>
+                <div class="mini-tabs"><span class="is-on">AI HARNESS</span><span>TERMINAL</span><span>+</span></div>
+                <div class="mini-chat">
+                  <div class="mini-msg mini-msg--ai"><span class="mini-label">FREEBUFF</span><i class="sk w-85"></i><i class="sk w-70"></i><div class="mini-code"><i></i><i></i><i></i></div></div>
+                  <div class="mini-prompt"><span>$</span> freebuff --continue <b>↵</b></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Personal / Android app</span><span>2026</span></div>
+              <h3>Tailbuff</h3>
+              <p>An Android app for running Freebuff on your own computer through Tailscale and SSH. It turns AI chat transcripts into readable cards, keeps the real terminal one tap away, and supports multiple session tabs.</p>
+              <ul class="tag-list"><li>Kotlin</li><li>Android</li><li>SSH</li><li>AI tooling</li></ul>
+              <a class="card-link" href="https://github.com/NO-skcaj/tailbuff" target="_blank" rel="noopener noreferrer" aria-label="View Tailbuff on GitHub">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card project-card--narrow reveal" style="--delay:1" data-category="tools">
+            <div class="card-visual card-visual--timer" aria-hidden="true">
+              <span class="art-badge">Rust · egui</span>
+              <div class="timer-ui">
+                <div class="timer-head"><span>FIELD A</span><span class="timer-state">GET READY</span><span>2:30</span></div>
+                <div class="timer-digits">02:30</div>
+                <div class="timer-bar"><i></i></div>
+                <div class="timer-foot"><span><i class="dot-red"></i>Red</span><span>Match timer</span><span><i class="dot-blue"></i>Blue</span></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Personal / Desktop tool</span><span>2025–26</span></div>
+              <h3>rs-fll</h3>
+              <p>A FIRST LEGO League match timer written in Rust with egui. It runs a 2:30 clock, selectable sound cues, and a separate borderless timer window for every field. It ran a real competition.</p>
+              <ul class="tag-list"><li>Rust</li><li>egui</li><li>Audio</li><li>Multi-screen</li></ul>
+              <a class="card-link" href="https://github.com/NO-skcaj/rs-fll" target="_blank" rel="noopener noreferrer" aria-label="View rs-fll on GitHub">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card project-card--feature reveal" data-category="robotics">
+            <div class="card-visual card-visual--book" aria-hidden="true">
+              <span class="art-badge">Senior thesis · 2026</span>
+              <div class="book-chapters">
+                <span><i>01</i>Control loops</span>
+                <span><i>02</i>Swerve &amp; odometry</span>
+                <span><i>03</i>Vision</span>
+                <span><i>04</i>Team habits</span>
+              </div>
+              <div class="book-object">
+                <div class="book-edge"></div>
+                <div class="book-cover"><span class="book-tag">FRC / 3824</span><b>PROGRAMMING<br>HANDBOOK</b><i>For the programmers who come next.</i></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Senior thesis / Living doc</span><span>2026</span></div>
+              <h3>FRC Programming Handbook</h3>
+              <p>A growing handbook for future FRC programmers. It covers control loops, encoders, localization, swerve, odometry, vision, and the team knowledge that normally leaves with graduating seniors.</p>
+              <ul class="tag-list"><li>Technical writing</li><li>Control</li><li>Swerve</li><li>Vision</li></ul>
+              <a class="card-link" href="https://github.com/NO-skcaj/FRC-Programming-Handbook" target="_blank" rel="noopener noreferrer" aria-label="View FRC Programming Handbook on GitHub">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="tools">
+            <div class="card-visual card-visual--dash" aria-hidden="true">
+              <span class="art-badge">Rust · NetworkTables 4</span>
+              <div class="dash-ui">
+                <div class="dash-cell dash-cell--wide"><span>NT4 / DRIVE</span><svg viewBox="0 0 160 40" preserveAspectRatio="none" focusable="false"><path d="M0 30 C20 28 22 12 42 18 S 70 34 88 18 S 120 6 160 12"/></svg></div>
+                <div class="dash-cell"><span>YAW</span><b>—</b></div>
+                <div class="dash-cell"><span>MODE</span><b>AUTO</b></div>
+                <div class="dash-cell dash-cell--wide"><span>JSON SCHEMA</span><code>{ "widget": "gauge" }</code></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Personal / FRC tooling</span><span>2026</span></div>
+              <h3>HawkViewer</h3>
+              <p>A custom dashboard for Team 3824, currently in beta. A JSON schema in SmartDashboard defines the layout, and widgets bind to NetworkTables 4 keys.</p>
+              <ul class="tag-list"><li>Rust</li><li>NetworkTables 4</li><li>Dashboard</li></ul>
+              <a class="card-link" href="https://github.com/NO-skcaj/HawkViewer" target="_blank" rel="noopener noreferrer" aria-label="View HawkViewer on GitHub">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="--delay:1" data-category="hardware">
+            <div class="card-visual card-visual--lib" aria-hidden="true">
+              <span class="art-badge">C++ · 2025</span>
+              <div class="lib-flow">
+                <div class="lib-node"><span>01</span>Motor</div>
+                <span class="lib-line"></span>
+                <div class="lib-node lib-node--core"><span>CORE</span>HardwareLib</div>
+                <span class="lib-line"></span>
+                <div class="lib-node"><span>02</span>Encoder</div>
+              </div>
+              <code class="lib-code"><span>#include</span> &lt;HardwareLib&gt;</code>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Personal / C++ library</span><span>2025</span></div>
+              <h3>HardwareLib</h3>
+              <p>A compact hardware abstraction library that pulls repeated robot boilerplate into one shared API, so mechanisms can be written once and reused between bots.</p>
+              <ul class="tag-list"><li>C++</li><li>Library</li><li>Abstraction</li><li>FRC</li></ul>
+              <a class="card-link" href="https://github.com/NO-skcaj/HardwareLib" target="_blank" rel="noopener noreferrer" aria-label="View HardwareLib on GitHub">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="--delay:2" data-category="hardware">
+            <div class="card-visual card-visual--cad" aria-hidden="true">
+              <span class="art-badge">Onshape · CERN-OHL-S</span>
+              <svg viewBox="0 0 360 200" focusable="false">
+                <defs><pattern id="cad-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(202,211,245,.07)" stroke-width="1"/></pattern></defs>
+                <rect width="360" height="200" fill="url(#cad-grid)"/>
+                <g fill="none" stroke="#8bd5ca" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="136" y="62" width="88" height="50" rx="7"/>
+                  <circle cx="180" cy="87" r="16"/>
+                  <circle cx="180" cy="87" r="6"/>
+                  <path d="M152 112 L140 148 H220 L208 112"/>
+                  <path d="M126 148 H234"/>
+                  <path d="M144 148 V154 M216 148 V154"/>
+                </g>
+                <path d="M88 112 H116" stroke="#8aadf4" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <path d="M272 62 V112" stroke="#8aadf4" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <text x="180" y="180" text-anchor="middle" class="art-label">CAMERA MOUNT / REV A</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><span>Open source hardware / Onshape</span><span>2026</span></div>
+              <h3>CADProjects</h3>
+              <p>Practical robot hardware: camera mounts for the Microsoft HD 3000, Angetube 962A, and Limelight 3G, plus compact mounts for Orange Pi and Raspberry Pi co-processors.</p>
+              <ul class="tag-list"><li>CAD</li><li>Onshape</li><li>Camera mounts</li><li>Co-processors</li></ul>
+              <a class="card-link" href="https://github.com/NO-skcaj/CADProjects" target="_blank" rel="noopener noreferrer" aria-label="View CADProjects on GitHub">View repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="more-work reveal">
+          <div class="more-head">
+            <p class="kicker kicker--plain"><span>+</span>More from GitHub</p>
+            <span class="more-count">6 side builds &amp; experiments</span>
+          </div>
+          <div class="more-grid">
+            <a class="more-item" href="https://github.com/NO-skcaj/PayToPlay" target="_blank" rel="noopener noreferrer">
+              <div class="more-item-top"><h3>PayToPlay</h3><span class="more-lang">Kotlin · Python</span></div>
+              <p>Kotlin Multiplatform app and Python server that turn NFC taps on a phone into virtual joystick output.</p>
+              <span class="more-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="more-item" href="https://github.com/NO-skcaj/guitar-controller" target="_blank" rel="noopener noreferrer">
+              <div class="more-item-top"><h3>Guitar Controller</h3><span class="more-lang">Rust</span></div>
+              <p>Listens to an acoustic guitar and maps string plucks to virtual controller outputs.</p>
+              <span class="more-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="more-item" href="https://github.com/NO-skcaj/ScoutingAPI" target="_blank" rel="noopener noreferrer">
+              <div class="more-item-top"><h3>Scouting API</h3><span class="more-lang">Python</span></div>
+              <p>A small backend built as a Firebase replacement for the team's scouting app.</p>
+              <span class="more-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="more-item" href="https://github.com/NO-skcaj/FRCVR" target="_blank" rel="noopener noreferrer">
+              <div class="more-item-top"><h3>FRCVR</h3><span class="more-lang">Python</span></div>
+              <p>Bridges phone AR/VR sensor data over WebSockets and NetworkTables so the robot can use it.</p>
+              <span class="more-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="more-item" href="https://github.com/NO-skcaj/Custom-Swerve-Math-Testing" target="_blank" rel="noopener noreferrer">
+              <div class="more-item-top"><h3>Swerve Math</h3><span class="more-lang">C++</span></div>
+              <p>A test bed for the math behind a four-wheel independent drive and steering swerve drivetrain.</p>
+              <span class="more-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="more-item" href="https://github.com/NO-skcaj/Competition2025Kotlin" target="_blank" rel="noopener noreferrer">
+              <div class="more-item-top"><h3>Competition2025Kotlin</h3><span class="more-lang">Kotlin</span></div>
+              <p>A proof of concept for writing FRC robot code in Kotlin.</p>
+              <span class="more-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <a class="all-repos" href="https://github.com/NO-skcaj?tab=repositories" target="_blank" rel="noopener noreferrer">Browse all repositories on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills" aria-labelledby="skillsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main reveal">
+            <p class="kicker"><span>03</span> Toolkit</p>
+            <h2 id="skillsTitle">From the CAN bus<br>to the <span class="grad-text">interface.</span></h2>
+          </div>
+          <p class="section-lead reveal" style="--delay:1">I like working across the whole robot: the code on the control system, the math behind the motion, and the tools people use to understand it.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-top"><span class="skill-letter" aria-hidden="true">A</span><h3>Robot code</h3></div>
+            <p>Production robot code for FRC Team 3824, from mechanism logic to competition-ready systems.</p>
+            <ul class="skill-list">
+              <li>C++ · Java · Kotlin</li>
+              <li>WPILib, CTRE Phoenix 6, REV &amp; Studica libraries</li>
+              <li>Command structure, state logic &amp; testing on real robots</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal" style="--delay:1">
+            <div class="skill-top"><span class="skill-letter" aria-hidden="true">B</span><h3>Perception &amp; control</h3></div>
+            <p>Helping robots understand the field and move with purpose.</p>
+            <ul class="skill-list">
+              <li>PhotonVision &amp; Limelight</li>
+              <li>AprilTag localization &amp; object detection</li>
+              <li>Odometry, custom swerve math, PID &amp; closed-loop control</li>
+              <li>Encoders, motors &amp; CAN devices</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-top"><span class="skill-letter" aria-hidden="true">C</span><h3>Tools &amp; interfaces</h3></div>
+            <p>Operator tools and experiments that make the robot easier to drive, debug, and teach with.</p>
+            <ul class="skill-list">
+              <li>Rust · Python · egui · Kotlin Multiplatform</li>
+              <li>NetworkTables 4, dashboards &amp; scouting backends</li>
+              <li>SSH, Tailscale &amp; AI coding-harness integration</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal" style="--delay:1">
+            <div class="skill-top"><span class="skill-letter" aria-hidden="true">D</span><h3>Systems &amp; hardware</h3></div>
+            <p>Comfortable on the Linux side and hands-on with the parts that bolt onto the robot.</p>
+            <ul class="skill-list">
+              <li>Linux · NixOS · Hyprland · Git/GitHub · Gradle</li>
+              <li>Onshape CAD: camera mounts &amp; co-processor trays</li>
+              <li>Open-source hardware and software licensing</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="now-strip reveal">
+          <span class="now-label"><i class="pulse-dot" aria-hidden="true"></i>Currently exploring</span>
+          <p>AI-assisted developer tools, Kotlin Multiplatform, and vision for FRC robots.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="section-head-main reveal">
+            <p class="kicker"><span>04</span> About</p>
+            <h2 id="aboutTitle">Built in Knoxville.<br>Tested on the <span class="grad-text">field.</span></h2>
+          </div>
+          <div class="about-text reveal" style="--delay:1">
+            <p class="about-lead">I'm Jackson Case, a programmer from Knoxville, Tennessee. I'm the programming lead for FRC Team 3824 at Hardin Valley Academy, where I write robot code and help other students learn to work in a real production codebase.</p>
+            <p>I like projects that sit where software meets hardware: vision pipelines, swerve drives, dashboards, and controller experiments. Lately I've been building more of my own tools in Rust and Kotlin — including an Android client for an AI coding agent — and I run NixOS on my own machine.</p>
+            <p>The handbook in my featured work says it best: I want to leave better tools and better docs for the people who come next.</p>
+          </div>
+        </div>
+
+        <aside class="profile-card reveal" style="--delay:2" aria-label="GitHub profile summary">
+          <div class="profile-head">
+            <div class="avatar-frame"><img src="assets/avatar.jpg" alt="Jackson Case's GitHub avatar" width="88" height="88" loading="lazy"></div>
+            <div>
+              <span class="profile-tag">GitHub profile / 01</span>
+              <h3>Jackson Case</h3>
+              <p>Programming Lead · FRC Team 3824</p>
+            </div>
+          </div>
+          <dl class="profile-facts">
+            <div><dt>Location</dt><dd>Knoxville, TN</dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/NO-skcaj" target="_blank" rel="noopener noreferrer">@NO-skcaj <span aria-hidden="true">↗</span></a></dd></div>
+            <div><dt>Team</dt><dd><a href="https://github.com/HVA-FRC-3824" target="_blank" rel="noopener noreferrer">HVA-FRC-3824 <span aria-hidden="true">↗</span></a></dd></div>
+            <div><dt>On GitHub since</dt><dd>March 2023</dd></div>
+            <div><dt>Public repositories</dt><dd>23</dd></div>
+          </dl>
+          <blockquote>“Talk is cheap, send PR's.”</blockquote>
+          <p class="quote-note">— from my GitHub profile README</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <p class="kicker"><span>05</span> Contact</p>
+          <h2 id="contactTitle">Let's build something<br><span class="grad-text">that moves.</span></h2>
+          <p class="contact-lead">I'm always up for a good conversation about robotics, programming, or AI. The best place to reach me is GitHub.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-large" href="https://github.com/NO-skcaj" target="_blank" rel="noopener noreferrer">github.com/NO-skcaj <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost btn-large" href="https://github.com/HVA-FRC-3824" target="_blank" rel="noopener noreferrer">Team 3824 <span aria-hidden="true">↗</span></a>
+            <a class="back-top" href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Jackson Case. Built as a static site for GitHub Pages.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/NO-skcaj" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/HVA-FRC-3824" target="_blank" rel="noopener noreferrer">Team 3824</a>
+        <a href="tier-list.html">Tier list</a>
+        <a href="https://github.com/NO-skcaj/NO-skcaj.github.io" target="_blank" rel="noopener noreferrer">Source</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

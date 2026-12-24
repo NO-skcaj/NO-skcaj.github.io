@@ -492,7 +492,7 @@ jobs:
           </body>
           </html>`;
           
-          fs.writeFileSync('index.html', htmlContent);
+          fs.writeFileSync('tier-list.html', htmlContent);
           console.log('\n✓ HTML file completely regenerated!');
           console.log('File size:', htmlContent.length, 'bytes');
           console.log('Members in tier list:', sortedMembers.length);
@@ -512,10 +512,10 @@ jobs:
         echo "=== Git Status ==="
         git status
         
-        echo "=== Changes in index.html ==="
-        git diff index.html | head -50
+        echo "=== Changes in tier-list.html ==="
+        git diff tier-list.html | head -50
         
-        git add index.html
+        git add tier-list.html
         
         if git diff --staged --quiet; then
           echo "No changes to commit"
