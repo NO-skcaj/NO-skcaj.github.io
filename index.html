@@ -60,7 +60,7 @@
           </div>
           <div>
             <dt>FRC software</dt>
-            <dd>WPILib, CTRE Phoenix 6, REV and Studica libraries, CAN devices, mechanism logic, command structure, robot testing</dd>
+            <dd>WPILib, CTRE Phoenix 6, REV and Studica libraries, CAN devices, PathPlanner, AdvantageScope, mechanism logic, command structure, robot testing</dd>
           </div>
           <div>
             <dt>Vision and control</dt>
@@ -125,10 +125,10 @@
       <div class="container">
         <header class="section-head">
           <h2 id="projectsTitle">Projects</h2>
-          <p>Thirteen public repositories, with the skills each project involved.</p>
+          <p>Sixteen public repositories, with the skills each project involved.</p>
           <div class="filter-bar" role="group" aria-label="Filter projects">
-            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">13</span></button>
-            <button class="filter-btn" type="button" data-filter="robotics" aria-pressed="false">Robotics <span class="filter-count">4</span></button>
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">16</span></button>
+            <button class="filter-btn" type="button" data-filter="robotics" aria-pressed="false">Robotics <span class="filter-count">7</span></button>
             <button class="filter-btn" type="button" data-filter="tools" aria-pressed="false">Tools &amp; apps <span class="filter-count">7</span></button>
             <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">Hardware &amp; libraries <span class="filter-count">2</span></button>
           </div>
@@ -140,26 +140,29 @@
             <nav class="project-index" aria-label="Project index">
               <div class="index-head">
                 <span class="index-label">Index</span>
-                <span class="index-count" id="indexCount">13 projects</span>
+                <span class="index-count" id="indexCount">16 projects</span>
               </div>
               <ol class="index-list" id="indexList">
                 <li data-category="robotics"><a href="#offseason2026" data-index="offseason2026"><span class="index-num">01</span><span class="index-name">Offseason2026</span></a></li>
-                <li data-category="robotics"><a href="#frc-programming-handbook" data-index="frc-programming-handbook"><span class="index-num">02</span><span class="index-name">FRC Programming Handbook</span></a></li>
-                <li data-category="tools"><a href="#hawkviewer" data-index="hawkviewer"><span class="index-num">03</span><span class="index-name">HawkViewer</span></a></li>
-                <li data-category="tools"><a href="#tailbuff" data-index="tailbuff"><span class="index-num">04</span><span class="index-name">Tailbuff</span></a></li>
-                <li data-category="tools"><a href="#rs-fll" data-index="rs-fll"><span class="index-num">05</span><span class="index-name">rs-fll</span></a></li>
-                <li data-category="hardware"><a href="#hardwarelib" data-index="hardwarelib"><span class="index-num">06</span><span class="index-name">HardwareLib</span></a></li>
-                <li data-category="hardware"><a href="#cadprojects" data-index="cadprojects"><span class="index-num">07</span><span class="index-name">CADProjects</span></a></li>
-                <li data-category="tools"><a href="#paytoplay" data-index="paytoplay"><span class="index-num">08</span><span class="index-name">PayToPlay</span></a></li>
-                <li data-category="tools"><a href="#guitar-controller" data-index="guitar-controller"><span class="index-num">09</span><span class="index-name">Guitar Controller</span></a></li>
-                <li data-category="tools"><a href="#scouting-api" data-index="scouting-api"><span class="index-num">10</span><span class="index-name">Scouting API</span></a></li>
-                <li data-category="tools"><a href="#frcvr" data-index="frcvr"><span class="index-num">11</span><span class="index-name">FRCVR</span></a></li>
-                <li data-category="robotics"><a href="#swerve-math" data-index="swerve-math"><span class="index-num">12</span><span class="index-name">Swerve Math</span></a></li>
-                <li data-category="robotics"><a href="#competition2025kotlin" data-index="competition2025kotlin"><span class="index-num">13</span><span class="index-name">Competition2025Kotlin</span></a></li>
+                <li data-category="robotics"><a href="#competition2026" data-index="competition2026"><span class="index-num">02</span><span class="index-name">Competition2026</span></a></li>
+                <li data-category="robotics"><a href="#playbot" data-index="playbot"><span class="index-num">03</span><span class="index-name">PlayBot</span></a></li>
+                <li data-category="robotics"><a href="#competition2024" data-index="competition2024"><span class="index-num">04</span><span class="index-name">Competition2024</span></a></li>
+                <li data-category="robotics"><a href="#frc-programming-handbook" data-index="frc-programming-handbook"><span class="index-num">05</span><span class="index-name">FRC Programming Handbook</span></a></li>
+                <li data-category="tools"><a href="#hawkviewer" data-index="hawkviewer"><span class="index-num">06</span><span class="index-name">HawkViewer</span></a></li>
+                <li data-category="tools"><a href="#tailbuff" data-index="tailbuff"><span class="index-num">07</span><span class="index-name">Tailbuff</span></a></li>
+                <li data-category="tools"><a href="#rs-fll" data-index="rs-fll"><span class="index-num">08</span><span class="index-name">rs-fll</span></a></li>
+                <li data-category="hardware"><a href="#hardwarelib" data-index="hardwarelib"><span class="index-num">09</span><span class="index-name">HardwareLib</span></a></li>
+                <li data-category="hardware"><a href="#cadprojects" data-index="cadprojects"><span class="index-num">10</span><span class="index-name">CADProjects</span></a></li>
+                <li data-category="tools"><a href="#paytoplay" data-index="paytoplay"><span class="index-num">11</span><span class="index-name">PayToPlay</span></a></li>
+                <li data-category="tools"><a href="#guitar-controller" data-index="guitar-controller"><span class="index-num">12</span><span class="index-name">Guitar Controller</span></a></li>
+                <li data-category="tools"><a href="#scouting-api" data-index="scouting-api"><span class="index-num">13</span><span class="index-name">Scouting API</span></a></li>
+                <li data-category="tools"><a href="#frcvr" data-index="frcvr"><span class="index-num">14</span><span class="index-name">FRCVR</span></a></li>
+                <li data-category="robotics"><a href="#swerve-math" data-index="swerve-math"><span class="index-num">15</span><span class="index-name">Swerve Math</span></a></li>
+                <li data-category="robotics"><a href="#competition2025kotlin" data-index="competition2025kotlin"><span class="index-num">16</span><span class="index-name">Competition2025Kotlin</span></a></li>
               </ol>
               <div class="index-progress" aria-hidden="true">
                 <div class="index-progress-track"><span id="indexProgressBar"></span></div>
-                <span class="index-progress-text" id="indexProgressText">01 / 13</span>
+                <span class="index-progress-text" id="indexProgressText">01 / 16</span>
               </div>
             </nav>
           </aside>
@@ -184,6 +187,69 @@
                 </div>
               </dl>
               <p class="project-stack"><span>Stack</span>Java, Kotlin, Rust, Python, Limelight, PhotonVision, AdvantageScope</p>
+            </article>
+
+            <article class="project" id="competition2026" data-category="robotics">
+              <p class="project-meta">Robotics · Team project, FRC Team 3824 · 2026</p>
+              <h3><a href="https://github.com/HVA-FRC-3824/Competition2026" target="_blank" rel="noopener noreferrer" aria-label="Competition2026 on GitHub">Competition2026 <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p class="project-summary">FRC Team 3824's C++ robot code for the 2026 game, Rebuilt. It covers the swerve chassis, intake, spindexer, tower, climb, and LEDs. I was the top contributor to the repository.</p>
+              <dl class="project-skills" aria-label="Skills used in Competition2026">
+                <div>
+                  <dt>Robot software</dt>
+                  <dd>C++ subsystem and command code for swerve drive, intake, spindexer, tower, climb, and LEDs.</dd>
+                </div>
+                <div>
+                  <dt>Vision and controls</dt>
+                  <dd>AprilTag pose estimation with PhotonVision, aiming math for the tower, and shooting command logic.</dd>
+                </div>
+                <div>
+                  <dt>Simulation and autos</dt>
+                  <dd>Robot simulation, PathPlanner autonomous routines, AdvantageScope setup, and PID and gyro debugging.</dd>
+                </div>
+              </dl>
+              <p class="project-stack"><span>Stack</span>C++, WPILib, CTRE Phoenix 6, REV, PhotonVision, PathPlanner, AdvantageScope</p>
+            </article>
+
+            <article class="project" id="playbot" data-category="robotics">
+              <p class="project-meta">Robotics · Team project, FRC Team 3824 · 2025–26</p>
+              <h3><a href="https://github.com/HVA-FRC-3824/PlayBot" target="_blank" rel="noopener noreferrer" aria-label="PlayBot on GitHub">PlayBot <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p class="project-summary">C++ control code for HVA's 2026 Play Bot, built with the Hardin Valley Academy theatre program. It runs a swerve chassis and the Volcano ball-launching mechanism. I was the top contributor to the repository.</p>
+              <dl class="project-skills" aria-label="Skills used in PlayBot">
+                <div>
+                  <dt>Robot software</dt>
+                  <dd>C++ controls for a swerve chassis and the Volcano mechanism, including its flywheel, kicker, indexers, and ball sensor.</dd>
+                </div>
+                <div>
+                  <dt>Vision and hardware</dt>
+                  <dd>An extensible PhotonVision wrapper and a small hardware layer for motors, encoders, a gyro, and sensors.</dd>
+                </div>
+                <div>
+                  <dt>Logging and testing</dt>
+                  <dd>NetworkTables logging for flywheel and sensor data, basic simulation support, and setup and troubleshooting notes in the README.</dd>
+                </div>
+              </dl>
+              <p class="project-stack"><span>Stack</span>C++, WPILib, CTRE Phoenix 6, REV, PhotonVision, NetworkTables</p>
+            </article>
+
+            <article class="project" id="competition2024" data-category="robotics">
+              <p class="project-meta">Robotics · Team project, FRC Team 3824 · 2024</p>
+              <h3><a href="https://github.com/HVA-FRC-3824/Competition2024" target="_blank" rel="noopener noreferrer" aria-label="Competition2024 on GitHub">Competition2024 <span class="ext" aria-hidden="true">↗</span></a></h3>
+              <p class="project-summary">C++ robot code for FRC Team 3824's 2024 season, Crescendo. The repository covers the swerve drivetrain, intake, climb, and controls for a driver and operator. I am one of three developers listed in the README.</p>
+              <dl class="project-skills" aria-label="Skills used in Competition2024">
+                <div>
+                  <dt>Swerve drive</dt>
+                  <dd>Field-centric driving, fast and slow wheel modes, X-wheel defense, and drive motor PID setup.</dd>
+                </div>
+                <div>
+                  <dt>Driver controls</dt>
+                  <dd>Controller bindings for driving, resetting the gyro, and toggling wheel modes.</dd>
+                </div>
+                <div>
+                  <dt>Documentation</dt>
+                  <dd>Updated the README with controls and known issues during the season.</dd>
+                </div>
+              </dl>
+              <p class="project-stack"><span>Stack</span>C++, WPILib, CTRE Phoenix, REV</p>
             </article>
 
             <article class="project" id="frc-programming-handbook" data-category="robotics">
