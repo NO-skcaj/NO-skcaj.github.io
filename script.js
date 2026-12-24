@@ -10,7 +10,7 @@
 
   const progressBar = document.getElementById('scrollProgress');
   const navLinks = Array.from(document.querySelectorAll('.site-nav a[data-nav]'));
-  const navSections = ['projects', 'skills', 'about']
+  const navSections = ['skills', 'about', 'projects']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -55,11 +55,16 @@
     if (!list || !visibleProjects.length) return;
 
     const readingLine = Math.min(window.innerHeight * 0.4, 380);
+    const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
     let current = visibleProjects[0];
 
-    for (const project of visibleProjects) {
-      if (project.getBoundingClientRect().top <= readingLine) current = project;
-      else break;
+    if (atBottom) {
+      current = visibleProjects[visibleProjects.length - 1];
+    } else {
+      for (const project of visibleProjects) {
+        if (project.getBoundingClientRect().top <= readingLine) current = project;
+        else break;
+      }
     }
 
     if (current.id !== activeProjectId) setActiveProject(current.id);

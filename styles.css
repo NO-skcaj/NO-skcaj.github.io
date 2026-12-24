@@ -282,6 +282,7 @@ h1 {
 }
 
 /* Projects ----------------------------------------------------------------- */
+.projects { border-top: 1px solid var(--line); }
 .projects-layout {
   display: grid;
   grid-template-columns: 216px minmax(0, 1fr);
@@ -471,7 +472,6 @@ h1 {
 /* Skills ------------------------------------------------------------------- */
 .skills {
   padding: 68px 0 76px;
-  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: var(--bg-subtle);
 }
